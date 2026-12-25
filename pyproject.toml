@@ -1,0 +1,30 @@
+[project]
+name = "invest"
+version = "1.0.0"
+requires-python = ">=3.12"
+authors = [
+    { name = "Thaylamoralles", email = "thaylamoralles@gmail.com" }
+]
+dependencies = [
+    "flet"
+]
+description = "Apresentação pública e telas de acesso e cadastro da plataforma INVEST."
+
+[dependency-groups]
+dev = [
+    "flet-cli",
+    "flet-desktop",
+    "flet-web"
+]
+
+[tool.flet.metadata]
+title = "INVEST"
+
+[tool.flet]
+org = "dev.flet"
+company = "Thaylamoralles"
+copyright = "Copyright (C) 2026 by Thaylamoralles"
+product = "INVEST"
+
+[tool.flet.app]
+path = "src"
