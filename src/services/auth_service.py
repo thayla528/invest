@@ -62,3 +62,24 @@ def cadastro(draft: CadastroDraft):
 
     except requests.exceptions.RequestException:
         return {"msg": "Não foi possível conectar ao servidor."}
+
+def solicitar_recuperacao_senha(email: str):
+    url = f"{base_url}/esqueci-senha"
+
+    dados = {
+        "email": email.strip().lower()
+    }
+
+    try:
+        response = requests.post(
+            url,
+            json=dados,
+            timeout=15
+        )
+
+        return response.json()
+
+    except requests.exceptions.RequestException:
+        return {
+            "msg": "Não foi possível conectar ao servidor."
+        }

@@ -8,16 +8,15 @@ from components.logo import criar_logo
 import flet as ft
 
 
+
 @ft.component
 def HomeHeader(on_login, on_signup, compact: bool):
-    brand = ft.Text(
-        "INVEST",
-        style=ft.TextStyle(font_family="Inter", size=22, weight=ft.FontWeight.W_700),
-        color=theme.CORES["on-surface-strong"],
-    )
+    logo = criar_logo(150, 65)
+
     actions = ft.Row(
+        alignment=ft.MainAxisAlignment.CENTER,
         tight=True,
-        spacing=theme.Space.S,
+        spacing=theme.Space.M,
         controls=[
             ft.TextButton(
                 content="Entrar",
@@ -27,24 +26,46 @@ def HomeHeader(on_login, on_signup, compact: bool):
             botao_principal("Criar minha conta", on_signup),
         ],
     )
-    if compact:
-        return ft.Column(
-            spacing=theme.Space.S,
-            horizontal_alignment=ft.CrossAxisAlignment.STRETCH,
-            controls=[
-                ft.Row(alignment=ft.MainAxisAlignment.CENTER, controls=[brand]),
-                ft.Row(alignment=ft.MainAxisAlignment.CENTER, controls=[actions]),
-            ],
-        )
-    return ft.Row(
-        alignment=ft.MainAxisAlignment.SPACE_BETWEEN,
-        vertical_alignment=ft.CrossAxisAlignment.CENTER,
-        controls=[brand, actions],
-    )
 
+    return ft.Container(
+        width=float("inf"),
+        padding=ft.Padding.only(top=50, bottom=theme.Space.L),
+        content=ft.Column(
+            horizontal_alignment=ft.CrossAxisAlignment.CENTER,
+            spacing=theme.Space.L,
+            controls=[
+                logo,
+                actions,
+            ],
+        ),
+    )
 
 @ft.component
 def HomeHero(on_login, on_signup, compact: bool):
+    hover_logo, set_hover_logo = ft.use_state(False)
+
+    logo = ft.Container(
+        padding=15,
+        border_radius=theme.Radius.L,
+        shadow=[
+            ft.BoxShadow(
+                blur_radius=30,
+                spread_radius=4,
+                color="#FF00A8",
+                offset=ft.Offset(0, 0),
+            ),
+            ft.BoxShadow(
+                blur_radius=50,
+                spread_radius=2,
+                color="#D900FF",
+                offset=ft.Offset(0, 0),
+            ),
+        ] if hover_logo else None,
+        animate=ft.Animation(300, ft.AnimationCurve.EASE_OUT),
+        on_hover=lambda e: set_hover_logo(str(e.data).lower() == "true"),
+        content=criar_logo(250 if compact else 350),
+    )
+
     actions = (
         ft.Column(
             spacing=theme.Space.S,
@@ -58,20 +79,28 @@ def HomeHero(on_login, on_signup, compact: bool):
         else ft.Row(
             spacing=theme.Space.S,
             controls=[
-                botao_principal("Começar agora", on_signup, icone=ft.Icons.ARROW_FORWARD),
+                botao_principal(
+                    "Começar agora",
+                    on_signup,
+                    icone=ft.Icons.ARROW_FORWARD,
+                ),
                 botao_secundario("Já tenho uma conta", on_login),
             ],
         )
     )
+
     copy = ft.Column(
         spacing=theme.Space.L,
         horizontal_alignment=(
-            ft.CrossAxisAlignment.CENTER if compact else ft.CrossAxisAlignment.START
+            ft.CrossAxisAlignment.CENTER
+            if compact
+            else ft.CrossAxisAlignment.START
         ),
         controls=[
             ft.Container(
                 padding=ft.Padding.symmetric(
-                    horizontal=theme.Space.M, vertical=theme.Space.S
+                    horizontal=theme.Space.M,
+                    vertical=theme.Space.S,
                 ),
                 border=ft.Border.all(1, theme.CORES["outline"]),
                 border_radius=theme.Radius.L,
@@ -90,23 +119,32 @@ def HomeHero(on_login, on_signup, compact: bool):
                     height=1.12,
                 ),
                 color=theme.CORES["on-surface-strong"],
-                text_align=ft.TextAlign.CENTER if compact else ft.TextAlign.LEFT,
+                text_align=(
+                    ft.TextAlign.CENTER if compact else ft.TextAlign.LEFT
+                ),
             ),
             ft.Text(
                 "Organize seus investimentos, acompanhe seu patrimônio e tenha mais controle sobre sua vida financeira em um só lugar.",
                 style=theme.Text.BODY,
                 color=theme.CORES["on-surface-muted"],
-                text_align=ft.TextAlign.CENTER if compact else ft.TextAlign.LEFT,
+                text_align=(
+                    ft.TextAlign.CENTER if compact else ft.TextAlign.LEFT
+                ),
             ),
             actions,
         ],
     )
+
     if compact:
         return ft.Column(
             horizontal_alignment=ft.CrossAxisAlignment.CENTER,
             spacing=theme.Space.L,
-            controls=[copy, criar_logo(250)],
+            controls=[
+                copy,
+                logo,
+            ],
         )
+
     return ft.Row(
         spacing=theme.Space.XXL,
         vertical_alignment=ft.CrossAxisAlignment.CENTER,
@@ -115,12 +153,10 @@ def HomeHero(on_login, on_signup, compact: bool):
             ft.Container(
                 expand=2,
                 alignment=ft.Alignment.CENTER,
-                content=criar_logo(350),
+                content=logo,
             ),
         ],
     )
-
-
 @ft.component
 def FeatureSection():
     cards = ft.ResponsiveRow(
@@ -172,39 +208,21 @@ def FeatureSection():
     )
 
 
+
+
 @ft.component
 def HomeFooter(on_login, on_signup):
     return ft.Container(
-        padding=ft.Padding.symmetric(vertical=theme.Space.XL),
-        border=ft.Border.only(top=ft.BorderSide(1, theme.CORES["outline"])),
+        padding=ft.Padding.only(top=theme.Space.XL, bottom=theme.Space.XL),
+        border=ft.Border.only(
+            top=ft.BorderSide(1, theme.CORES["outline"])
+        ),
         content=ft.Row(
-            wrap=True,
-            alignment=ft.MainAxisAlignment.SPACE_BETWEEN,
+            alignment=ft.MainAxisAlignment.CENTER,
             controls=[
-                ft.Column(
-                    tight=True,
-                    spacing=theme.Space.XS,
-                    controls=[
-                        ft.Text(
-                            "INVEST",
-                            style=theme.Text.SUBTITLE,
-                            color=theme.CORES["on-surface-strong"],
-                        ),
-                        ft.Text(
-                            "Uma plataforma para organizar sua jornada financeira.",
-                            style=theme.Text.LABEL,
-                            color=theme.CORES["on-surface-muted"],
-                        ),
-                    ],
-                ),
-                ft.Row(
-                    tight=True,
-                    spacing=theme.Space.M,
-                    controls=[
-                        ft.TextButton(content="Entrar", on_click=on_login),
-                        ft.TextButton(content="Criar conta", on_click=on_signup),
-                    ],
-                ),
+                criar_logo(130, 60),
             ],
         ),
     )
+
+
