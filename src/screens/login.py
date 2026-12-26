@@ -60,9 +60,7 @@ def LoginScreen():
             )
 
     def recuperar_senha():
-        set_notice(
-            "A recuperação será conectada à API após a implementação da rota."
-        )
+        page.navigate("/esqueci-senha")
 
     width = max(280, min((page.width or 540) - 40, 500))
 

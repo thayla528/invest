@@ -63,6 +63,7 @@ def cadastro(draft: CadastroDraft):
     except requests.exceptions.RequestException:
         return {"msg": "Não foi possível conectar ao servidor."}
 
+
 def solicitar_recuperacao_senha(email: str):
     url = f"{base_url}/esqueci-senha"
 
@@ -77,9 +78,57 @@ def solicitar_recuperacao_senha(email: str):
             timeout=15
         )
 
-        return response.json()
+        resultado = response.json()
+        resultado["sucesso"] = response.ok
+
+        return resultado
 
     except requests.exceptions.RequestException:
         return {
+            "sucesso": False,
             "msg": "Não foi possível conectar ao servidor."
+        }
+
+    except ValueError:
+        return {
+            "sucesso": False,
+            "msg": "O servidor retornou uma resposta inválida."
+        }
+
+
+def confirmar_recuperacao_senha(
+    token: str,
+    senha: str,
+    confirmar_senha: str
+):
+    url = f"{base_url}/recuperar-senha"
+
+    dados = {
+        "token": token,
+        "senha": senha,
+        "confirmar_senha": confirmar_senha
+    }
+
+    try:
+        response = requests.put(
+            url,
+            json=dados,
+            timeout=15
+        )
+
+        resultado = response.json()
+        resultado["sucesso"] = response.ok
+
+        return resultado
+
+    except requests.exceptions.RequestException:
+        return {
+            "sucesso": False,
+            "msg": "Não foi possível conectar ao servidor."
+        }
+
+    except ValueError:
+        return {
+            "sucesso": False,
+            "msg": "O servidor retornou uma resposta inválida."
         }

@@ -48,11 +48,12 @@ def CadastroScreen():
                 "Não foi possível realizar o cadastro."
             )
 
-            page.open(
-                ft.SnackBar(
-                    content=ft.Text(mensagem)
-                )
+            page.snack_bar = ft.SnackBar(
+                content=ft.Text(mensagem)
             )
+
+            page.snack_bar.open = True
+            page.update()
 
     width = max(280, min((page.width or 660) - 40, 620))
     if complete:

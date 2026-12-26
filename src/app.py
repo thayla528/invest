@@ -8,10 +8,20 @@ from screens.login import LoginScreen
 
 import flet as ft
 
+from screens.esqueci_senha import EsqueciSenhaScreen
+from screens.nova_senha import NovaSenhaScreen
 ROUTES = [
     ft.Route(component=HomeScreen),
     ft.Route(path="/login", component=LoginScreen),
     ft.Route(path="/cadastro", component=CadastroScreen),
+    ft.Route(
+        path="/esqueci-senha",
+        component=EsqueciSenhaScreen
+),
+    ft.Route(
+        path="/nova-senha",
+        component=NovaSenhaScreen
+    ),
 ]
 
 
